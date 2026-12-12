@@ -17,9 +17,9 @@ import kotlinx.coroutines.withContext
  * No existe posibilidad de volver al hilo main
  * que usa el contexto por defecto de la corrutina creada por runBlocking
  *
- * Porque el hilo “main” de una aplicación JVM estándar: *
+ * Porque el hilo “main” de una aplicación JVM estándar:
  * - no es parte de ningún Dispatcher
- * - no está registrado en ningún CoroutineDispatcher *
+ * - no está registrado en ningún CoroutineDispatcher
  * - no se puede recuperar
  *
  * El hilo se llama “main” por el nombre del thread de la JVM, pero:
@@ -31,27 +31,38 @@ import kotlinx.coroutines.withContext
  * Si queremos un hilo main al que volver al crear una corrutina hija
  * dentro de una corrutina hija de runBlocking que haya cambiado de dispatcher..
  * tenemos que crear nuestro propio hilo main
- * mediante newSingleThreadContext
+ * mediante `newSingleThreadContext`
  */
 
 @OptIn(DelicateCoroutinesApi::class, ExperimentalCoroutinesApi::class)
 private val MainDispatcher = newSingleThreadContext("Main")
 
 
-
 @OptIn(ExperimentalCoroutinesApi::class)
-fun main(): Unit =
+fun main() {
+
     runBlocking(MainDispatcher) {
+
         log("runBlocking: $coroutineContext")
 
+        // Lanzando una corrutina hija con un contexto que hace uso del despachador Default
         launch(Dispatchers.Default) {
             log("Hija: $coroutineContext")
 
-            launch (MainDispatcher) {
+            // Ahora lanzamos una corrutina nieta de la lanzada por runBlocking con el mismo despachador que esta
+            launch(MainDispatcher) {
                 log("Nieta: $coroutineContext")
             }
         }
     }
+
+    /**
+     * Cuando hemos acabado de usar un despachador tenemos que liberar sus recursos (cerrarlo)
+     * para evitar fugas (leaks)
+     */
+
+    MainDispatcher.close()
+}
 
 
 

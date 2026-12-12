@@ -4,6 +4,7 @@ package coroutines
  * Una corrutina es un bloque de código
  * que se ejecuta de forma asíncrona
  * sin bloquear el hilo en el cual ha sido lanzada
+ * de forma concurrente con otras corrutinas
  */
 
 /**
@@ -15,7 +16,7 @@ package coroutines
 /**
  * Podemos emplear la metáfora de pensar en una corrutina como si fuera un cliente
  * de un supermercado
- * Los trabajadores (cajeras) del supermercado son los hilos
+ * Los trabajadores (cajeros) del supermercado son los hilos
  * Un hilo trabaja cuando ejecuta instrucciones que requieren cálculos de CPU
  * lo que equivaldría a pasar por el lector de código de barras los productos (instrucciones
  * del código de la corrutina) que el cliente le pone en la cinta (la corrutina entrega al hilo)
@@ -28,4 +29,24 @@ package coroutines
  * Para ello el cliente (corrutina) debería retirarse de la caja (suspenderse) mientras atiende
  * la llamada y dejar la caja libre (el hilo) para que pueda pasar los artículos del cliente
  * que le sigue en la cola (las instrucciones de otra corrutina)
+ */
+
+/**
+ * Para crear una corrutina en Kotlin se utilizan unas funciones builder denominadas coroutine builders
+ */
+
+/**
+ * Los paquetes de esta unidad se estudian en el siguiente orden:
+ * 1. intro
+ * 2. builders
+ * 3. dispatchers
+ * 4. thread-safety
+ * 5. context
+ * 6. structured_concurrency
+ * 6.1 scopes
+ * 6.1.1 creating
+ * 6.1.2 GlobalScope
+ * 6.13 context
+ * 6.2 cancellation
+ * 6.3 errors
  */

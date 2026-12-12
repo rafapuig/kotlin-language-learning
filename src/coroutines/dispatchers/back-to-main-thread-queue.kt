@@ -45,7 +45,8 @@ fun main() {
                 if (task != null) task()
                 else delay(10)
 
-                // Salimos automáticamente cuando no haya tareas pendientes y todas las coroutines hijas hayan terminado
+                // Salimos automáticamente cuando no haya tareas pendientes
+                // y todas las coroutines hijas hayan terminado
                 if (coroutineContext[Job]?.children?.none { it.isActive } == true
                     && mainThreadQueue.isEmpty()) {
                     break
@@ -85,7 +86,3 @@ fun main() {
 fun postToMain(block: suspend () -> Unit) {
     mainThreadQueue.add(block)
 }
-
-
-
-

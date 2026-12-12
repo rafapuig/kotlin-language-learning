@@ -19,23 +19,28 @@ import kotlinx.coroutines.runBlocking
 private val MainDispatcher = newSingleThreadContext("Main")
 
 
+/**
+ * Cuando usamos la función use (el try-with-resoruces de Java)
+ * se llama automáticamente al metodo close del objeto receptor (MainDispatcher)
+ * cuando se termina la ejecución del bloque
+ */
 @OptIn(ExperimentalCoroutinesApi::class)
-fun main(): Unit =
-    MainDispatcher.use { mainDispatcher ->
 
-        runBlocking(mainDispatcher) {
-            log("runBlocking: $coroutineContext")
+fun main(): Unit = MainDispatcher.use { mainDispatcher ->
 
-            launch(Dispatchers.Default) {
-                log("Hija: $coroutineContext")
+    runBlocking(mainDispatcher) {
+        log("runBlocking: $coroutineContext")
 
-                launch(mainDispatcher) {
-                    log("Nieta: $coroutineContext")
-                }
+        launch(Dispatchers.Default) {
+            log("Hija: $coroutineContext")
+
+            launch(mainDispatcher) {
+                log("Nieta: $coroutineContext")
             }
         }
-        // Liberar el contexto para evitar fugas (explicitamente aqui)
-        // Pero en realidad se ejecuta automaticamente por estar en la función use
-        MainDispatcher.close()
     }
+    // Liberar el contexto para evitar fugas (explícitamente aquí)
+    // Pero en realidad se ejecuta automáticamente por estar en la función use
+    MainDispatcher.close()
+}
 
