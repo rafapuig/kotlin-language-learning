@@ -36,7 +36,7 @@ import kotlinx.coroutines.runBlocking
  * `Dispatchers.Main`
  * - Usado en frameworks (JavaFX, Android, etc) donde se necesita
  * restringir ciertas operaciones a un hilo específico denominado
- * hilo de la UI o hilo principal (main) como el redibujado de
+ * hilo de la UI o hilo principal (coroutines.main) como el redibujado de
  * los elementos la interfaz de usuario.
  *
  * En Android la implementación de Dispatchers.Main se encuentra
@@ -74,7 +74,7 @@ import kotlinx.coroutines.runBlocking
 
 fun main() {
     runBlocking {
-        // En el hilo main
+        // En el hilo coroutines.main
         log("Haciendo algo de trabajo...")
 
         launch(Dispatchers.Default) {

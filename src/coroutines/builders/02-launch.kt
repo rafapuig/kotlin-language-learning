@@ -14,14 +14,14 @@ import kotlin.time.Duration.Companion.milliseconds
  * Ejemplo de ejecución entrelazada (concurrente) entre corrutinas sin paralelismo
  * (todas las corrutinas se ejecutan en el mismo hilo)
  *
- * En este ejemplo todas las corrutinas corren en el mismo hilo: main
+ * En este ejemplo todas las corrutinas corren en el mismo hilo: coroutines.main
  *
  * La primera corrutina (padre) la crea e inicia la función `runBlocking`
  * Esta corrutina padre crea y lanza 2 corrutinas hijas mediante la función `launch`
  *
- * La corrutina 2 se ejecuta hasta que se suspende (delay) en el hilo main
+ * La corrutina 2 se ejecuta hasta que se suspende (delay) en el hilo coroutines.main
  *
- * Cuando se suspende la corrutina 2 deja libre el hilo main para que se ejecute
+ * Cuando se suspende la corrutina 2 deja libre el hilo coroutines.main para que se ejecute
  * la corrutina 3
  *
  * Cuando pasan los 100 milisegundos la corrutina 2 retoma su ejecución

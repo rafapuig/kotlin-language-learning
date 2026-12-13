@@ -53,7 +53,7 @@ suspend fun showUserInfo(credentials: Credentials) {
 
 /**
  * Solamente las funciones suspendedoras pueden llamar a otras funciones suspendedoras
- * Por eso, main tiene que ser suspend para poder llamar a showUserInfo
+ * Por eso, coroutines.main tiene que ser suspend para poder llamar a showUserInfo
  */
 suspend fun main() {
         showUserInfo(Credentials("perico", "palotes"))

@@ -1,5 +1,5 @@
 package imperative.begin
-//main con argumentos
+//coroutines.main con argumentos
 
 /**
  * En el IDE IntelliJ IDEA se pueden especificar los argumentos de ejecución
@@ -9,7 +9,7 @@ package imperative.begin
  */
 
 /**
- * La función main puede declararse con un parámetro de tipo array de elementos String
+ * La función coroutines.main puede declararse con un parámetro de tipo array de elementos String
  *
  * Este array contiene los valores proporcionados por el usuario
  * mediante la línea de comandos

@@ -37,7 +37,7 @@ fun performMovement(vehicle: Drivable) {
     vehicle.stop()
 }
 
-// Función main para probar el código
+// Función coroutines.main para probar el código
 fun main() {
     val myCar = Car()
     val myBike = Bike()

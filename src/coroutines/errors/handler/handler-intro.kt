@@ -17,8 +17,8 @@ import kotlin.time.Duration.Companion.seconds
  * hasta que la excepción encuentra un supervisor
  * o hasta que alcanza la raíz o tope de la jerarquía (una corrutina sin padre)
  *
- * En ese momento la excepcion pasa a un manejador especial llamado:
- * CoroutineExceptionHandler
+ * En ese momento la excepción pasa a un manejador especial llamado:
+ * [CoroutineExceptionHandler]
  * (parte del contexto de la corrutina)
  *
  * Si no hay un CoroutineExceptionHandler entonces pasa al manejador del sistema
@@ -61,6 +61,7 @@ fun main() = runBlocking {
     val job = supervisor.action()
 
     // Dar paso a que se ejecute la corrutina creada por llamar al método action
-    // (al ser join una función suspendible) y esperar a que termine (es lo que hace join)
-    job.join()
+    // (al ser join una función de suspensión)
+    // y esperar a que termine (es lo que hace join)
+    job.join() // suspende la corrutina creada por runBlocking hasta que el job termina
 }

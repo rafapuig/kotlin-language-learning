@@ -14,23 +14,23 @@ import kotlinx.coroutines.withContext
 
 /**
  * No se puede volver al hilo original de runBlocking
- * No existe posibilidad de volver al hilo main
+ * No existe posibilidad de volver al hilo coroutines.main
  * que usa el contexto por defecto de la corrutina creada por runBlocking
  *
- * Porque el hilo “main” de una aplicación JVM estándar:
+ * Porque el hilo “coroutines.main” de una aplicación JVM estándar:
  * - no es parte de ningún Dispatcher
  * - no está registrado en ningún CoroutineDispatcher
  * - no se puede recuperar
  *
- * El hilo se llama “main” por el nombre del thread de la JVM, pero:
+ * El hilo se llama “coroutines.main” por el nombre del thread de la JVM, pero:
  *
  * 🚫 No existe un Dispatchers.Main
  * 🚫 No existe un dispatcher que represente ese hilo
  * 🚫 No existe un mecanismo para saltar a ese hilo automáticamente
  *
- * Si queremos un hilo main al que volver al crear una corrutina hija
+ * Si queremos un hilo coroutines.main al que volver al crear una corrutina hija
  * dentro de una corrutina hija de runBlocking que haya cambiado de dispatcher..
- * tenemos que crear nuestro propio hilo main
+ * tenemos que crear nuestro propio hilo coroutines.main
  * mediante `newSingleThreadContext`
  */
 

@@ -49,4 +49,6 @@ package coroutines
  * 6.13 context
  * 6.2 cancellation
  * 6.3 errors
+ * 6.3.1 propagation
+ * 6.3.2 handler
  */

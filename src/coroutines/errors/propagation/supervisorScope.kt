@@ -8,7 +8,11 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Los supervisores previenen que el padre y las hermanas sean canceladas
+ * Por supuesto que una simple excepción no controlada por una corrutina no debería tirar abajo
+ * la aplicación entera. Existe un mecanismo para poner límites a la propagación del error.
+ * Para ello se usan los supervisores.
+ *
+ * Los supervisores previenen que el padre y las hermanas sean canceladas.
  *
  * Los supervisores sobreviven al fallo de alguno de sus hijos
  * - no cancelan a sus otras corrutinas hijas
@@ -19,8 +23,9 @@ fun main(): Unit = runBlocking {
     /**
      * El supervisor previene que el hijo cancele la corrutina padre
      */
-    supervisorScope {//#1
-        launch {
+    supervisorScope {// padre
+
+        launch {//#1
             try {
                 while(true) {
                     println("Latido!")
@@ -31,6 +36,7 @@ fun main(): Unit = runBlocking {
                 throw e
             }
         }
+
         launch {//#2
             delay(1.seconds)
             /**

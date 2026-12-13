@@ -136,7 +136,7 @@ fun main() {
         component.start()
         /**
          * Si llamamos a sleep dormimos el hilo (no hacer nada durante n milisegundos)
-         * Si las corrutinas creadas son despachadas también en el hilo main
+         * Si las corrutinas creadas son despachadas también en el hilo coroutines.main
          * nunca tendrán oportunidad de ejecutarse porque a este hilo con sleep
          * lo que estamos haciendo es dormirlo (no cederlo / entregarlo (yield))
          */

@@ -30,7 +30,7 @@ private suspend fun doCpuHeavyWork(): Int {
 
 fun main() {
     /**
-     * Todas las corrutinas corren de manera concurrente en el hilo main
+     * Todas las corrutinas corren de manera concurrente en el hilo coroutines.main
      * Por tanto, al no haber ningún yield
      * se ejecuta completamente el código de la corrutina runBlocking (#1)
      * después completamente el de la corrutina #2

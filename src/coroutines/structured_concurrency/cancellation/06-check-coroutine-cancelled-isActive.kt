@@ -49,7 +49,7 @@ fun main() {
     runBlocking {
         /**
          * Lanzamos la corrutina en el dispatcher Default porque
-         * si la dejamos en el hilo main de la corrutina padre (runBlocking)
+         * si la dejamos en el hilo coroutines.main de la corrutina padre (runBlocking)
          * cuando esta corrutina padre haga el delay de 600 ms y se suspenda
          * ya no habrá oportunidad de retomar la ejecución (y, por tanto, cancelar)
          * hasta que no haya terminado la corrutina hija (launch) sin haberla cancelado
