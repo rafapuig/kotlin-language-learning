@@ -1,7 +1,5 @@
 package containers.collections.exercises.operations
 
-import imperative.controlflow.loops.for_iterate.map
-
 /**
  * teeing
  *

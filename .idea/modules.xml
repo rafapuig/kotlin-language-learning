@@ -2,6 +2,10 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/01-Imperative/01-Imperative.iml" filepath="$PROJECT_DIR$/01-Imperative/01-Imperative.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/01-Imperative.main.iml" filepath="$PROJECT_DIR$/.idea/modules/01-Imperative.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/01-Imperative.test.iml" filepath="$PROJECT_DIR$/.idea/modules/01-Imperative.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/02-POO/02-POO.iml" filepath="$PROJECT_DIR$/02-POO/02-POO.iml" />
       <module fileurl="file://$PROJECT_DIR$/Kotlin Language Learning.iml" filepath="$PROJECT_DIR$/Kotlin Language Learning.iml" />
     </modules>
   </component>

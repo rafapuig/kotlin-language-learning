@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel>
+      <module name="01-Imperative" target="26" />
+      <module name="01-Imperative.main" target="26" />
+      <module name="01-Imperative.test" target="26" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

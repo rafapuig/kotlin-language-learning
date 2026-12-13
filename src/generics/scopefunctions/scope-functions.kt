@@ -1,7 +1,5 @@
 package functional.lambdas.scope
 
-import imperative.types.age
-
 /**
  * La biblioteca estándar de Kotlin define 5 funciones scope
  *
