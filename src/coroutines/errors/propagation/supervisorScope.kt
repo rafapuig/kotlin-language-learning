@@ -22,6 +22,10 @@ import kotlin.time.Duration.Companion.seconds
 fun main(): Unit = runBlocking {
     /**
      * El supervisor previene que el hijo cancele la corrutina padre
+     *
+     * Al contrario que la función [kotlinx.coroutines.coroutineScope],
+     * la función [supervisorScope] permite lanzar corrutinas en el scope
+     * y aunque alguna de ellas falle no afecte al resto.
      */
     supervisorScope {// padre
 
