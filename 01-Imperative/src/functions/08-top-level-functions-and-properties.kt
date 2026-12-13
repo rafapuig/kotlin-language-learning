@@ -6,7 +6,7 @@
  * Por ejemplo, la clase Collections del JDK
  *
  * En Kotlin no hace falta crear este tipo de clases de utilidad para contener funciones estáticas.
- * Simplemente las declaramos directamente en un archivo fuente .kt de Kotlin
+ * Simplemente, las declaramos directamente en un archivo fuente .kt de Kotlin
  * fuera de cualquier clase.
  *
  * Estas funciones son miembros del paquete declarado al principio del archivo fuente

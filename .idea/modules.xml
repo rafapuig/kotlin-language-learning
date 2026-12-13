@@ -6,6 +6,12 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/01-Imperative.main.iml" filepath="$PROJECT_DIR$/.idea/modules/01-Imperative.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/01-Imperative.test.iml" filepath="$PROJECT_DIR$/.idea/modules/01-Imperative.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/02-POO/02-POO.iml" filepath="$PROJECT_DIR$/02-POO/02-POO.iml" />
+      <module fileurl="file://$PROJECT_DIR$/03-Functional/03-Functional.iml" filepath="$PROJECT_DIR$/03-Functional/03-Functional.iml" />
+      <module fileurl="file://$PROJECT_DIR$/04-Generics/04-Generics.iml" filepath="$PROJECT_DIR$/04-Generics/04-Generics.iml" />
+      <module fileurl="file://$PROJECT_DIR$/05-Containers and Sequences/05-Containers and Sequences.iml" filepath="$PROJECT_DIR$/05-Containers and Sequences/05-Containers and Sequences.iml" />
+      <module fileurl="file://$PROJECT_DIR$/06-Conventions and DSLs/06-Conventions and DSLs.iml" filepath="$PROJECT_DIR$/06-Conventions and DSLs/06-Conventions and DSLs.iml" />
+      <module fileurl="file://$PROJECT_DIR$/07-Coroutines/07-Coroutines.iml" filepath="$PROJECT_DIR$/07-Coroutines/07-Coroutines.iml" />
+      <module fileurl="file://$PROJECT_DIR$/08-Flows/08-Flows.iml" filepath="$PROJECT_DIR$/08-Flows/08-Flows.iml" />
       <module fileurl="file://$PROJECT_DIR$/Kotlin Language Learning.iml" filepath="$PROJECT_DIR$/Kotlin Language Learning.iml" />
     </modules>
   </component>
