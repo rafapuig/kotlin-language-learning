@@ -6,7 +6,7 @@ package coroutines.builders
 
 /**
  * Estas funciones pertenecen a la biblioteca para corrutinas en Kotlin
- * org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+ * `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0`
  */
 
 /**
