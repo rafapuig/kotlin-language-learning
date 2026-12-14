@@ -1,15 +1,13 @@
 package coroutines.intro3
 
+import coroutines.intro.Credentials
+import coroutines.intro.UserData
+import coroutines.intro.UserID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-
-@JvmInline
-value class UserID(val value: Int)
-data class UserData(val id: UserID, val name: String)
-data class Credentials(val username: String, val password: String)
 
 /**
  * Función suspendedora de corrutinas (se puede pausar)
@@ -17,7 +15,7 @@ data class Credentials(val username: String, val password: String)
  * es decir, que deje el hilo en el que se está ejecutando libre para que otras corrutinas
  * puedan iniciarse o continuar si habían quedado suspendidas
  */
-suspend fun login(credentials: Credentials): UserID {
+private suspend fun login(credentials: Credentials): UserID {
     println("Intentando autenticar a ${credentials.username}...")
     // Tiempo esperando a un servicio de autenticación de red
     delay(3000.milliseconds)

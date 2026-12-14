@@ -1,6 +1,7 @@
 package coroutines.builders
 
 import coroutines.log
+import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
@@ -33,7 +34,7 @@ private fun slowlyAddNumbers(a: Int, b: Int): Int {
  * Esto se consigue especificando como se asigna la corrutina a crear un hilo
  * mediante los dispatchers de hilos
  */
-fun main(): Unit = runBlocking {
+fun main(): Unit = runBlocking(CoroutineName("principal")) {
     log("Comenzando la computación asíncrona...")
 
     /**
@@ -42,8 +43,8 @@ fun main(): Unit = runBlocking {
      * Por tanto,2 + 2 y 4 + 4 se ejecutan en hilos diferentes
      * y van en paralelo
      */
-    val firstDeferred = async(Dispatchers.Default) { slowlyAddNumbers(2, 2) }
-    val secondDeferred = async(Dispatchers.Default) { slowlyAddNumbers(4, 4) }
+    val firstDeferred = async(Dispatchers.Default + CoroutineName("2+2")) { slowlyAddNumbers(2, 2) }
+    val secondDeferred = async(Dispatchers.Default + CoroutineName("4+4")) { slowlyAddNumbers(4, 4) }
 
     log("Esperando a que estén disponibles los valores diferidos")
     val firstResult = firstDeferred.await()

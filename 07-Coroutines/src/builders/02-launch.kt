@@ -4,6 +4,7 @@ import coroutines.log
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
@@ -48,6 +49,7 @@ fun main() {
         launch {
             log("Una tercera corrutina puede ejecutarse mientras tanto !!!")
         }
+        //yield()
         log("La primera corrutina ha lanzado dos corrutinas mas.")
     }
     log("Vuelta al mundo de la ejecución secuencial :(")

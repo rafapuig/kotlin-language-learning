@@ -1,4 +1,4 @@
-package coroutines.intro1
+package coroutines.intro
 
 @JvmInline
 value class UserID(val value: Int)

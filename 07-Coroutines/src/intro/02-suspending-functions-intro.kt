@@ -1,13 +1,12 @@
 package coroutines.intro2
 
+import coroutines.intro.Credentials
+import coroutines.intro.UserData
+import coroutines.intro.UserID
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-@JvmInline
-value class UserID(val value: Int)
-data class UserData(val id: UserID, val name: String)
-data class Credentials(val username: String, val password: String)
 
 /**
  * __Función suspendedora de corrutinas__ (se puede pausar)
