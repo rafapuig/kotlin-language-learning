@@ -7,7 +7,6 @@ import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.channels.produce
 import kotlinx.coroutines.runBlocking
-import kotlinx.html.Entities
 
 /**
  * El patrón donde una corrutina produce una secuencia de elementos

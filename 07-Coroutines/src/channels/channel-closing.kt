@@ -2,13 +2,8 @@ package coroutines.channels
 
 import coroutines.log
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.channels.consume
-import kotlinx.coroutines.channels.consumeEach
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.yield
-import kotlinx.html.Entities
 
 private val channel = Channel<Int>()
 

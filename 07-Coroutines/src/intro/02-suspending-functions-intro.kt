@@ -10,12 +10,14 @@ data class UserData(val id: UserID, val name: String)
 data class Credentials(val username: String, val password: String)
 
 /**
- * Función suspendedora de corrutinas (se puede pausar)
+ * __Función suspendedora de corrutinas__ (se puede pausar)
+ *
  * Puede hacer que en algún momento de la ejecución de la función la corrutina se suspenda
  * es decir, que deje el hilo en el que se está ejecutando libre para que otras corrutinas
  * puedan iniciarse o continuar si habían quedado suspendidas
  *
- * Delay hace esto (suspender la corrutina) en lugar de bloquear el hilo como hace Thread.sleep
+ * [delay] hace esto (suspender la corrutina)
+ * en lugar de bloquear el hilo como hace [Thread.sleep]
  */
 suspend fun login(credentials: Credentials): UserID {
     println("Intentando autenticar a ${credentials.username}...")
@@ -35,6 +37,7 @@ suspend fun loadUserData(userID: UserID): UserData {
 
 /**
  * Esta función no necesita pausarse
+ * porque no llama a ninguna función suspendedora de corrutinas
  */
 fun showData(userData: UserData) {
     println("Usuario ${userData.id.value}: ${userData.name}")
@@ -53,7 +56,7 @@ suspend fun showUserInfo(credentials: Credentials) {
 
 /**
  * Solamente las funciones suspendedoras pueden llamar a otras funciones suspendedoras
- * Por eso, coroutines.main tiene que ser suspend para poder llamar a showUserInfo
+ * Por eso, [main] tiene que ser `suspend` para poder llamar a [showUserInfo]
  */
 suspend fun main() {
         showUserInfo(Credentials("perico", "palotes"))
