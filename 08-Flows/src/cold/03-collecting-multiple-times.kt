@@ -9,6 +9,8 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * Llamar a collect variar veces sobre un flow
  * dispara la ejecución del código del flow cada vez que se llama a collect para ese flow
+ * (por eso hay que tener cuidado con los efectos secundarios
+ * que produce llamar a flow, ejecutar las instrucciones de este)
  */
 
 private val letters = flow {
@@ -24,12 +26,14 @@ private val letters = flow {
  */
 fun main() = runBlocking {
 
-    _root_ide_package_.cold.letters.collect {
+    // Primera recolección del flow letters
+    letters.collect {
         log("(1) Recolectando $it!")
         delay(500.milliseconds)
     }
 
-    _root_ide_package_.cold.letters.collect {
+    // Segunda recolección del mismo flow letters
+    letters.collect {
         log("(2) Recolectando $it!")
         delay(500.milliseconds)
     }

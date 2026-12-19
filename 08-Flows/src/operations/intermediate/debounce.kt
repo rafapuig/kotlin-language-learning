@@ -41,7 +41,7 @@ val searchQuery = flow {
 
 @OptIn(FlowPreview::class)
 fun main() = runBlocking {
-    _root_ide_package_.operations.intermediate.searchQuery
+    searchQuery
         .debounce(250.milliseconds) // Filtra un valor si llega otro nuevo antes del timeout
         .collect {
             log("Buscando $it")

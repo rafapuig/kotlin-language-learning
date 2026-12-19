@@ -18,5 +18,5 @@ Representa un flujo de datos asíncronos que solamente empieza a emitir elemento
 cuando sus elementos están siendo consumidos por un recolector individual.
 
 ### Hot flows
-Produce elementos independientemente de si los elementos estos elementos estan siendo
+Produce elementos independientemente de si los elementos estos elementos están siendo
 realmente consumidos o no, operando mediante difusión (broadcast)

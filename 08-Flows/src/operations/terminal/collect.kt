@@ -13,7 +13,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.time.Duration.Companion.milliseconds
 
 private suspend fun collectDemo() {
-    _root_ide_package_.operations.intermediate.getTemperatures()
+    getTemperatures()
         .onEach { log("Leida temperatura: ${it}ºC") }
         .catch {
             log("Capturada la exception: $it")
@@ -23,7 +23,7 @@ private suspend fun collectDemo() {
 }
 
 suspend fun collectIndexedDemo() {
-    _root_ide_package_.operations.intermediate.getTemperatures()
+    getTemperatures()
         .take(5)
         .collectIndexed { index, temperature ->
             log("Lectura[${index+1}] ${temperature}ºC")

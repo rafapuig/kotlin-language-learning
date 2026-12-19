@@ -21,17 +21,17 @@ enum class SwitchState { On, Off }
 
 class Switch {
 
-    private val _state = MutableStateFlow(_root_ide_package_.hot.state.SwitchState.Off)
-    val state: StateFlow<hot.state.SwitchState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(SwitchState.Off)
+    val state: StateFlow<SwitchState> = _state.asStateFlow()
 
-    fun turn(state: hot.state.SwitchState) {
+    fun turn(state: SwitchState) {
         _state.update { state }
     }
 
 }
 
 fun main() = runBlocking {
-    val switch = _root_ide_package_.hot.state.Switch()
+    val switch = Switch()
 
     /**
      * Corrutina encargada de loggear los cambios de estado del switch
@@ -44,28 +44,28 @@ fun main() = runBlocking {
     }
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.On) // Cambia el estado de Off a On
+    switch.turn(SwitchState.On) // Cambia el estado de Off a On
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.Off) // Cambia el estado de On a Off
+    switch.turn(SwitchState.Off) // Cambia el estado de On a Off
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.Off) // No hay cambio realmente porque estaba en Off
+    switch.turn(SwitchState.Off) // No hay cambio realmente porque estaba en Off
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.Off) // No hay cambio realmente porque estaba en Off
+    switch.turn(SwitchState.Off) // No hay cambio realmente porque estaba en Off
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.On) // Cambia el estado de Off a On
+    switch.turn(SwitchState.On) // Cambia el estado de Off a On
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.On) // No hay cambio realmente porque estaba en On
+    switch.turn(SwitchState.On) // No hay cambio realmente porque estaba en On
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.Off) // Cambia el estado de On a Off
+    switch.turn(SwitchState.Off) // Cambia el estado de On a Off
 
     delay(200.milliseconds)
-    switch.turn(_root_ide_package_.hot.state.SwitchState.On) // Cambia el estado de Off a On
+    switch.turn(SwitchState.On) // Cambia el estado de Off a On
 
     delay(200.milliseconds)
     /**

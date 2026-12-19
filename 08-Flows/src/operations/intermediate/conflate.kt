@@ -20,12 +20,12 @@ import kotlin.time.Duration.Companion.seconds
 private fun readTemperatures() = flow {
     while (currentCoroutineContext().isActive) {
         delay(300.milliseconds)
-        emit(_root_ide_package_.operations.intermediate.readTemperature())
+        emit(readTemperature())
     }
 }
 
 fun main() = runBlocking {
-    val temperatures = _root_ide_package_.operations.intermediate.readTemperatures()
+    val temperatures = readTemperatures()
     val job = launch {
         temperatures
             .onStart { log("Comenzando a leer temperaturas del sensor") }

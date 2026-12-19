@@ -25,7 +25,7 @@ suspend fun getProfileFromNetwork(id: Int) = run {
 }
 
 fun main() {
-    val ids = _root_ide_package_.operations.intermediate.getAllUserIds()
+    val ids = getAllUserIds()
     runBlocking {
         ids
             .onStart { log("Obteniendo perfiles de usuarios...") }
@@ -33,7 +33,7 @@ fun main() {
                 1,
                 onBufferOverflow = BufferOverflow.DROP_OLDEST
             )
-            .map { _root_ide_package_.operations.intermediate.getProfileFromNetwork(it) }
+            .map { getProfileFromNetwork(it) }
             .collect { log("Obtenido perfil $it") }
     }
 }

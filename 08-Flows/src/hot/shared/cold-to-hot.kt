@@ -15,7 +15,7 @@ import kotlin.time.Duration.Companion.seconds
 fun querySensor() = (-10..30).random()
 
 suspend fun FlowCollector<Int>.emitTemperature() {
-    emit(_root_ide_package_.flows.hot.querySensor())
+    emit(querySensor())
     delay(500.milliseconds)
 }
 
@@ -23,7 +23,7 @@ fun getTemperatures() = flow {
     while (currentCoroutineContext().isActive) {
         //emitTemperature()
         log("Emitiendo temperatura...")
-        emit(_root_ide_package_.flows.hot.querySensor())
+        emit(querySensor())
         delay(500.milliseconds)
     }
 }
@@ -31,7 +31,7 @@ fun getTemperatures() = flow {
 @JvmInline
 value class Celsius(val temperature: Double) {
     fun toFahrenheit(): flows.hot.Fahrenheit {
-        return _root_ide_package_.flows.hot.Fahrenheit(temperature * 9.0 / 5.0 + 32.0)
+        return Fahrenheit(temperature * 9.0 / 5.0 + 32.0)
     }
 }
 
@@ -42,7 +42,7 @@ value class Fahrenheit(val temperature: Double)
  * Usar la opción de -Dkotlinx.coroutines.debug en la JVM
  */
 fun main() {
-    val temperatures = _root_ide_package_.flows.hot.getTemperatures()
+    val temperatures = getTemperatures()
 
     runBlocking {
 
@@ -54,7 +54,7 @@ fun main() {
 
         launch {
             temperatures.collect {
-                val fahrenheit = _root_ide_package_.flows.hot.Celsius(it.toDouble()).toFahrenheit()
+                val fahrenheit = Celsius(it.toDouble()).toFahrenheit()
                 log("$it celsius - ${fahrenheit.temperature} fahrenheit")
             }
         }

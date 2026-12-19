@@ -47,7 +47,7 @@ val flow = flowOf(1, 2, 3, 4, 5)
  */
 
 private suspend fun collectDemo() {
-    _root_ide_package_.operations.terminal.flow.collect { println(it) }
+    flow.collect { println(it) }
 }
 
 /**
@@ -82,7 +82,7 @@ private suspend fun collectDemo() {
  */
 
 suspend fun reduceDemo() {
-    _root_ide_package_.operations.terminal.flow.reduce { acc, value -> acc + value }
+    flow.reduce { acc, value -> acc + value }
 }
 
 /**
@@ -92,7 +92,7 @@ suspend fun reduceDemo() {
  */
 
 suspend fun foldDemo(initial: Int = 0) {
-    _root_ide_package_.operations.terminal.flow.fold(initial) { acc, value -> acc + value }
+    flow.fold(initial) { acc, value -> acc + value }
 }
 
 /**
@@ -160,13 +160,13 @@ fun launchInDemo() {
     val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    _root_ide_package_.operations.terminal.flow.launchIn(scope)
+    flow.launchIn(scope)
 
     /**
      * es un atajo de:
      */
 
     scope.launch {
-        _root_ide_package_.operations.terminal.flow.collect()
+        flow.collect()
     }
 }

@@ -10,7 +10,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.coroutines.cancellation.CancellationException
 
 fun main() {
-    val temperatures = _root_ide_package_.operations.intermediate.getTemperatures()
+    val temperatures = getTemperatures()
 
     runBlocking {
         temperatures

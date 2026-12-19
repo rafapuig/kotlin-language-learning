@@ -18,14 +18,14 @@ private suspend fun getRandomNumber(): Int {
 
 private val randomNumbers = flow {
     repeat(10) {
-        emit(_root_ide_package_.cold.concurrent.getRandomNumber())
+        emit(getRandomNumber())
     }
 }
 /**
  * Usar la opción de -Dkotlinx.coroutines.debug en la JVM
  */
 fun main() = runBlocking {
-    _root_ide_package_.cold.concurrent.randomNumbers.collect {
+    randomNumbers.collect {
         log(it)
     }
 }

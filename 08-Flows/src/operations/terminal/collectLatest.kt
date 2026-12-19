@@ -39,7 +39,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 
 fun main() = runBlocking {
-    _root_ide_package_.operations.intermediate.getTemperatures()
+    getTemperatures()
         .latency { (1..3).random() * 40L }
         .take(5)
         .collectLatest {

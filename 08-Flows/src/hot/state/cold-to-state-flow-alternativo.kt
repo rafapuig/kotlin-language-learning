@@ -19,7 +19,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 fun main() = runBlocking {
 
-    val temperatureState = _root_ide_package_.flows.hot.getTemperatures().stateIn(this)
+    val temperatureState = getTemperatures().stateIn(this)
 
     val job = launch {
         repeat(3) {

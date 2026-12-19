@@ -14,7 +14,7 @@ import kotlin.time.Duration.Companion.seconds
  * Usar la opción de -Dkotlinx.coroutines.debug en la JVM
  */
 fun main() {
-    val temperatures = _root_ide_package_.flows.hot.getTemperatures()
+    val temperatures = getTemperatures()
 
     runBlocking {
 
@@ -30,7 +30,7 @@ fun main() {
 
         launch {
             sharedTemps.collect {
-                val fahrenheit = _root_ide_package_.flows.hot.Celsius(it.toDouble()).toFahrenheit()
+                val fahrenheit = Celsius(it.toDouble()).toFahrenheit()
                 log("$it celsius - ${fahrenheit.temperature} fahrenheit")
             }
         }

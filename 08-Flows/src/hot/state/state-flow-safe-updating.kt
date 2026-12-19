@@ -60,7 +60,7 @@ class Counter {
 }
 
 fun main() {
-    val counter = _root_ide_package_.flows.hot.state.updating.Counter()
+    val counter = Counter()
 
     /**
      * Utilizamos el dispatcher por defecto y lanzamos

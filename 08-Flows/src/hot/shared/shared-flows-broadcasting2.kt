@@ -9,7 +9,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 fun main() = runBlocking<Unit> {
 
-    with(_root_ide_package_.flows.hot.Publisher()) {
+    with(Publisher()) {
 
         /** Iniciamos la difusión */
         //this@runBlocking.beginBroadcasting()

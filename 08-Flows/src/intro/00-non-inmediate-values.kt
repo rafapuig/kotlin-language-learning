@@ -19,7 +19,7 @@ import kotlin.time.Duration.Companion.seconds
 private suspend fun createValues(): List<Int> {
     return buildList {
         log("Adding 1...")
-        add(1) // El primer elemento esta disponible al instante
+        add(1) // El primer elemento está disponible al instante
         delay(1.seconds)
         log("Adding 2...")
         add(2) // El segundo está disponible después de un segundo
@@ -35,13 +35,17 @@ private suspend fun createValues(): List<Int> {
  */
 
 fun main() = runBlocking {
-    val list = _root_ide_package_.intro.createValues()
-    list.forEach { log(it) }
+
+    val list = createValues()
+
+    list.forEach {
+        log(it)
+    }
 }
 
 /**
  * En escenarios como este, donde una función calcula varios valores a lo largo
- * del tiempo es deseable que devuelva los valores de manera asincrona
+ * del tiempo es deseable que devuelva los valores de manera asíncrona
  * en el momento en que estos valores están disponibles
  * en lugar de esperar a tenerlos todos a la vez cuando finaliza su ejecución.
  */

@@ -1,33 +1,15 @@
-package coroutines.intro3
+package coroutines.intro4
 
 import coroutines.intro.Credentials
 import coroutines.intro.UserData
 import coroutines.intro.UserID
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.*
 import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.withTimeoutOrNull
-import kotlinx.coroutines.yield
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-/**
- * Función suspendedora de corrutinas (se puede pausar)
- * Puede hacer que en algún momento de la ejecución de la función la corrutina se suspenda
- * es decir, que deje el hilo en el que se está ejecutando libre para que otras corrutinas
- * puedan iniciarse o continuar si habían quedado suspendidas
- */
 private suspend fun login(credentials: Credentials): UserID {
     withContext(Dispatchers.Main) {
         println("Intentando autenticar a ${credentials.username}...")

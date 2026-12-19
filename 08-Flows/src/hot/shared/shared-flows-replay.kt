@@ -44,7 +44,7 @@ class Publisher {
 
 fun main() = runBlocking<Unit> {
 
-    val broadcaster = _root_ide_package_.flows.hot.replay.Publisher()
+    val broadcaster = Publisher()
 
     /** Iniciamos la difusión */
     //this@runBlocking.beginBroadcasting()

@@ -27,7 +27,7 @@ suspend fun process(flow: Flow<Int>) {
 
 fun main() = runBlocking<Unit> {
     val numbers = flowOf(1, 2, 3)
-    _root_ide_package_.operations.intermediate.hooking.process(numbers)
+    process(numbers)
     val empty = flowOf<Int>()
-    _root_ide_package_.operations.intermediate.hooking.process(empty)
+    process(empty)
 }

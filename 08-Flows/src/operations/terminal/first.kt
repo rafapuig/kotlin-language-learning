@@ -7,7 +7,7 @@ import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
     val firstReadTemp =
-        _root_ide_package_.operations.intermediate.getTemperatures()
+        getTemperatures()
             .first()
 
     log(firstReadTemp)

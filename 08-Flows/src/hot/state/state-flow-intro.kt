@@ -43,7 +43,7 @@ class Counter {
 }
 
 fun main() {
-    val counter = _root_ide_package_.hot.state.Counter()
+    val counter = Counter()
     counter.increment()
 
     /**

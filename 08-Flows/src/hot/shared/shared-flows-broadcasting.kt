@@ -48,7 +48,7 @@ class Publisher {
 
 fun main2() {
     runBlocking {
-        val publisher = _root_ide_package_.flows.hot.Publisher()
+        val publisher = Publisher()
         publisher.beginBroadcastingX(this)
         publisher.messageFlow.collect {
             log("Numero: $it")
@@ -58,7 +58,7 @@ fun main2() {
 
 fun main() = runBlocking<Unit> {
 
-    with(_root_ide_package_.flows.hot.Publisher()) {
+    with(Publisher()) {
         /** Iniciamos la difusión */
         log("Iniciando la difusión...")
         //this@runBlocking.beginBroadcasting()

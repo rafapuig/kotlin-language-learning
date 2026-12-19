@@ -19,7 +19,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 fun main() = runBlocking {//#1
 
-    val temperaturesFlow = _root_ide_package_.flows.hot.getTemperatures()
+    val temperaturesFlow = getTemperatures()
 
     /**
      * Creamos un scope donde recolectar el cold flow distinto

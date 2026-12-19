@@ -11,7 +11,7 @@ fun main() {
      * El valor será la media entre el valor emitido y el anterior emitido
      */
     val alpha = 0.5f
-    val temperatures = _root_ide_package_.operations.intermediate.getTemperatures()
+    val temperatures = getTemperatures()
     runBlocking {
         temperatures
             .onEach { log("Valor emitido $it") }
