@@ -13,7 +13,7 @@ suspend fun process(flow: Flow<Int>) {
     flow
         .onStart { log("Comenzando a emitir") }
         .onEmpty {
-            log("Flow vacio")
+            log("Flow vacío - emitiendo un valor por defecto!")
             emit(0)
         }
         .onEach { log("Emitido $it") }
@@ -21,13 +21,15 @@ suspend fun process(flow: Flow<Int>) {
         .onCompletion { log("Terminado") }
         .onCompletion { log("Completado") }
         .collect {
-            log(it)
+            log("Recibido: $it")
         }
 }
 
-fun main() = runBlocking<Unit> {
+suspend fun main() {
+
     val numbers = flowOf(1, 2, 3)
     process(numbers)
+
     val empty = flowOf<Int>()
     process(empty)
 }

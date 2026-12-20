@@ -11,6 +11,10 @@ import kotlinx.coroutines.flow.reduce
 import kotlinx.coroutines.launch
 
 /**
+ * OPERADORES TERMINALES
+ *
+ * Flow --> Operador terminal --> Valor | Colección | Efectos colaterales
+ *
  * collect
  * collectIndexed
  * collectLatest

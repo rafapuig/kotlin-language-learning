@@ -1,7 +1,20 @@
 package operations.intermediate
 
 /**
- * 1️⃣ Transformaciones básicas
+ * OPERADORES INTERMEDIOS
+ *
+ * UpstreamFlow --> Operador Intermedio --> DownstreamFlow
+ *
+ * Los operadores intermedios devuelven un flow modificado
+ * sin ejecutar realmente ningún código todavía.
+ *
+ * El DownstreamFlow devuelto es un COLD flow.
+ *
+ * (Incluso cuando el Upstream es un hot flow)
+ *
+ *
+ *
+ * 1️ Transformaciones básicas
  *
  * map { } → transforma cada elemento.
  *
@@ -16,7 +29,7 @@ package operations.intermediate
  * scan(initial) { acc, value -> } → alias de runningFold.
  *
  *
- * 2️⃣ Filtrado
+ * 2️ Filtrado
  *
  * filter { } → solo elementos que cumplen la condición.
  *
@@ -35,7 +48,7 @@ package operations.intermediate
  * distinctUntilChanged() → descarta valores consecutivos repetidos.
  *
  *
- * 3️⃣ Combinación de Flows
+ * 3️ Combinación de Flows
  *
  * zip(otherFlow) { a, b -> } → combina elementos por posición.
  *
@@ -48,7 +61,7 @@ package operations.intermediate
  * flatMapLatest { } → como merge pero cancela Flows anteriores al llegar uno nuevo.
  *
  *
- * 4️⃣ Acciones / efectos secundarios
+ * 4️ Acciones / efectos secundarios
  *
  * onEach { } → ejecuta acción por cada valor, sin consumirlo.
  *
@@ -59,7 +72,7 @@ package operations.intermediate
  * catch { } → captura excepciones dentro del Flow y permite continuar o emitir valores.
  *
  *
- * 5️⃣ Operadores de temporización
+ * 5️ Operadores de temporización
  *
  * debounce(time) → espera hasta que no llegue un nuevo valor en el tiempo dado.
  *
@@ -70,7 +83,7 @@ package operations.intermediate
  * buffer(capacity) → permite que el Flow emita sin esperar al collector, creando un buffer.
  *
  *
- * 6️⃣ Control de concurrencia / contextos
+ * 6️ Control de concurrencia / contextos
  *
  * flowOn(context) → cambia el dispatcher donde se ejecuta upstream.
  *

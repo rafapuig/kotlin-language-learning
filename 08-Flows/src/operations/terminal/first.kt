@@ -1,14 +1,13 @@
 package operations.terminal
 
 import coroutines.log
-import operations.intermediate.getTemperatures
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import operations.temperatureFlow
 
 fun main() = runBlocking {
-    val firstReadTemp =
-        getTemperatures()
-            .first()
+
+    val firstReadTemp = temperatureFlow.first()
 
     log(firstReadTemp)
 }
