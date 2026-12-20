@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.runBlocking
 
 fun main() {
+
     val names = flowOf(
         "Consuelo Teria",
         "Belen Tilla",
