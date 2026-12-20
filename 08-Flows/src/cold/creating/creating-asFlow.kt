@@ -1,4 +1,4 @@
-package cold
+package cold.creating
 
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.runBlocking
@@ -18,9 +18,9 @@ val cities = listOf(
 val citiesFlow = cities.asFlow()
 
 
-/*fun main() = runBlocking {
+fun main() = runBlocking {
     citiesFlow.collect {
         println(it)
     }
-}*/
+}
 

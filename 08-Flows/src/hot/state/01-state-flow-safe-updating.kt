@@ -53,7 +53,7 @@ class Counter {
          * 1. leer el valor actual
          * 2. calcular el nuevo valor incrementado
          * 3. escribir el nuevo valor
-         * si dos hilos leen el valor actual al mismo tiempo una de los incrementos se pierde)
+         * si dos hilos leen el valor actual al mismo tiempo uno de los incrementos se pierde)
          */
         _count.value++
     }

@@ -1,4 +1,4 @@
-package flows.hot
+package hot.shared.broadcasting
 
 import coroutines.log
 import kotlinx.coroutines.CoroutineScope
@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlin.random.Random
 import kotlin.random.nextInt
 import kotlin.time.Duration.Companion.milliseconds
@@ -16,6 +15,7 @@ class Publisher {
     /**
      * Para emitir valores de tipo T necesitamos una referencia a un objeto de tipo
      * MutableSharedFlow<T>
+     * La podemos obtener mediante la función factoría MutableSharedFlow
      */
     private val _messageFlow = MutableSharedFlow<Int>()
     val messageFlow = _messageFlow.asSharedFlow() // Vista de solo lectura
@@ -25,7 +25,7 @@ class Publisher {
         delay(500.milliseconds)
         val number = Random.nextInt(0..10)
         log("Emitiendo $number")
-        _messageFlow.emit(number) //difunde el numero aleatorio
+        _messageFlow.emit(number) //difunde el número aleatorio
     }
 
     /**
@@ -42,40 +42,6 @@ class Publisher {
         while (isActive) {
             broadcastRandomNumber()
         }
-    }
-
-}
-
-fun main2() {
-    runBlocking {
-        val publisher = Publisher()
-        publisher.beginBroadcastingX(this)
-        publisher.messageFlow.collect {
-            log("Numero: $it")
-        }
-    }
-}
-
-fun main() = runBlocking<Unit> {
-
-    with(Publisher()) {
-        /** Iniciamos la difusión */
-        log("Iniciando la difusión...")
-        //this@runBlocking.beginBroadcasting()
-        beginBroadcasting()
-
-        /** Esperamos 600 ms */
-        delay(600.milliseconds)
-
-        /** Nos ponemos a escuchar pasados 600 ms  */
-        /**
-         * El primer valor emitido lo perderemos porque se emite a los 500 ms de empezar
-         * y empezamos a recolectar a partir de los 600 ms
-         */
-        messageFlow.collect {
-            log("A: Recolectado $it")
-        }
-
     }
 
 }

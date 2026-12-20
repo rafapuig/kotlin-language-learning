@@ -1,7 +1,9 @@
 package cold.under_the_hood.functional
 
 import coroutines.log
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlin.time.Duration.Companion.milliseconds
 
 
 /**
@@ -24,8 +26,11 @@ fun interface FlowCollector<in T> {
 fun main() {
 
     val block: suspend FlowCollector<String>.() -> Unit = {
+        delay(200.milliseconds)
         log("Emitiendo A ...")
         this.emit("A")
+
+        delay(200.milliseconds)
         log("Emitiendo B ...")
         emit("B")
     }
@@ -36,14 +41,20 @@ fun main() {
      */
     val flow = Flow<String> { collector ->
         collector.block()
+
+        delay(200.milliseconds)
         log("Emitiendo C ...")
         collector.emit("C")
     }
 
     runBlocking {
 
+        /**
+         * Proporcionamos el recolector como argumento de llamada a collect
+         */
         flow.collect(FlowCollector { value ->
             log("Recolectado $value")
+            delay(100.milliseconds)
         })
 
         /**

@@ -15,5 +15,5 @@ fun log2(message: Any?) =
 
 
 fun log(message: Any?) =
-    println("${System.currentTimeMillis() - zeroTime}".padStart(3) +
+    println("${System.currentTimeMillis() - zeroTime}".padStart(4) +
             " [${Thread.currentThread().name}] $message")

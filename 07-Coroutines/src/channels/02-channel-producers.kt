@@ -11,23 +11,28 @@ import kotlinx.coroutines.runBlocking
 /**
  * El patrón donde una corrutina produce una secuencia de elementos
  * es bastante común.
- * Es parte del patrón productor-consumidor que vemos con frecuencia en código concurrente.
  *
- * Podemos abstraer el productor en forma de una función que recibe como argumento el canal,
- * pero tenemos una función builder
+ * Es parte del patrón productor-consumidor
+ * que vemos con frecuencia en código concurrente.
  *
- * - produce
+ * Podemos abstraer el productor
+ * en forma de una función que recibe como argumento el canal,
+ * pero ya tenemos una función builder.
+ *
+ * - [produce]
  *
  * Esta función facilita la creación del productor, ¡Es una función builder de corrutinas!
- * El scope de esta corrutina creada por produce es ProducerScope
- * Un ProducerScope implementa tanto la interface CoroutineScope como la SendChannel
- * Gracias a esto la corrutina puede llamar directamente a la función send
- * El builder produce devuelve un ReceiveChannel en el que recibir los envíos
- * y que queda cerrado en cuanto termina la corrutina
+ * El scope de esta corrutina creada por [produce] es de tipo [ProducerScope]
+ *
+ * Un ProducerScope implementa tanto la interface [CoroutineScope] como la [SendChannel]
+ *
+ * Gracias a esto la corrutina puede llamar directamente a la función [send]
+ * El builder [produce] devuelve un [ReceiveChannel] en el que recibir los envíos
+ * y que queda cerrado en cuanto termina la corrutina.
  *
  * Y una función de extensión:
  *
- * - consumeEach que reemplaza el bucle for en el lado consumidor
+ * - [consumeEach] que reemplaza el bucle for en el lado consumidor
  *
  */
 
@@ -38,11 +43,16 @@ import kotlinx.coroutines.runBlocking
  * estructurada y que no tenemos corrutinas globales (en el GlobalScope)
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-private fun CoroutineScope.produceSquares(): ReceiveChannel<Int> = produce {
-    for (x in 1..5) send(x * x)
+private fun CoroutineScope.produceSquares(): ReceiveChannel<Int> = this.produce {
+    for (x in 1..5) {
+        val square: Int = x * x
+        log("Enviado $square")
+        send(square)
+    }
 }
 
-fun main() = runBlocking<Unit> {
+fun main() = runBlocking {
+
     val numbers = produceSquares()
 
     numbers.consumeEach {

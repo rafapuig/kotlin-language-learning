@@ -51,4 +51,5 @@ package coroutines
  * 6.3 errors
  * 6.3.1 propagation
  * 6.3.2 handler
+ * 7. channels
  */

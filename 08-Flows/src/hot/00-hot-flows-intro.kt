@@ -11,6 +11,6 @@ package hot
  * Aunque no haya recolector los hot flows están activados y emiten.
  *
  * Existen dos tipos de hot flow
- * - Shared flows (se usan para difundir (broadcast) valores)
- * - State flows (para el caso especial de comunicar estado)
+ * - Shared flows (se usan para difundir (broadcast) valores) --> eventos
+ * - State flows (para el caso especial de comunicar estado) --> estado
  */

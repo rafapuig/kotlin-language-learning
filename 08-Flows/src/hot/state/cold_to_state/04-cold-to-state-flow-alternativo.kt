@@ -1,11 +1,8 @@
-package hot.state
+package hot.state.cold_to_state
 
 import coroutines.log
-import flows.hot.getTemperatures
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import hot.shared.cold_to_share.Celsius
+import hot.shared.cold_to_share.temperaturesFlow
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.stateIn
@@ -19,11 +16,19 @@ import kotlin.time.Duration.Companion.milliseconds
 
 fun main() = runBlocking {
 
-    val temperatureState = getTemperatures().stateIn(this)
+    val temperatureState = temperaturesFlow.stateIn(this)
 
     val job = launch {
+
         repeat(3) {
-            log("Temperatura: ${temperatureState.value} celsius")
+            // Leemos el valor del estado
+            val temperature = temperatureState.value
+
+            // Lo consumimos
+            val celsius = Celsius(temperature.toDouble())
+            log("Temperatura: $celsius")
+
+            // Esperamos 500 milisegundos para realizar la siguiente lectura
             delay(500.milliseconds)
         }
     }

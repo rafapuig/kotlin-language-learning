@@ -15,8 +15,9 @@ import kotlin.time.Duration.Companion.seconds
 
 class Publisher {
     /**
-     * Para emitir valores de tipo T necesitamos una referencia a un objeto de tipo
-     * MutableSharedFlow<T>
+     *
+     * Para establecer una caché con los últimos valores emitidos
+     * se usa el parámetro replay de la función factoría [MutableSharedFlow]
      */
     private val _messageFlow = MutableSharedFlow<Int>(replay = 5)
     val messageFlow = _messageFlow.asSharedFlow() // Vista de solo lectura
@@ -24,9 +25,9 @@ class Publisher {
 
     suspend fun broadcastRandomNumber() {
         delay(500.milliseconds)
-        val number = Random.nextInt(0..10)
+        val number = Random.nextInt(0..100)
         log("Emitiendo $number")
-        _messageFlow.emit(number) //difunde el numero aleatorio
+        _messageFlow.emit(number) //difunde el número aleatorio
     }
 
     /**
@@ -34,6 +35,7 @@ class Publisher {
      * tenemos que iniciar la corrutina que realiza las emisiones
      */
     fun beginBroadcasting(scope: CoroutineScope) = scope.launch {
+        log("Emitiendo...")
         while (isActive) {
             broadcastRandomNumber()
         }
@@ -44,20 +46,22 @@ class Publisher {
 
 fun main() = runBlocking<Unit> {
 
+    log("Creando el objeto emisor / difusor ...")
+
     val broadcaster = Publisher()
 
     /** Iniciamos la difusión */
-    //this@runBlocking.beginBroadcasting()
     broadcaster.beginBroadcasting(this)
 
     /** Esperamos 3 segundos */
-    delay(3.seconds)
+    delay(4.seconds) // Si ponemos 4 segundos se pierden 2 emisiones
 
     /** Nos ponemos a escuchar pasados los 3 segundos  */
     /**
      * Podremos recuperar hasta los últimos 5 valores emitidos antes de
      * iniciar la escucha
      */
+    log("El receptor A empieza a escuchar la difusión")
     broadcaster.messageFlow.collect {
         log("A: Recolectado $it")
     }

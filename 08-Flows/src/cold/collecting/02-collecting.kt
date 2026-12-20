@@ -1,4 +1,4 @@
-package cold
+package cold.collecting
 
 import coroutines.log
 import kotlinx.coroutines.delay

@@ -31,7 +31,9 @@ fun CoroutineScope.square(numbers: ReceiveChannel<Int>): ReceiveChannel<Int> = p
     for (x in numbers) send(x * x)
 }
 
+
 fun main() = runBlocking {
+
     val numbers = produceNumbers()
     val squares = square(numbers)
 

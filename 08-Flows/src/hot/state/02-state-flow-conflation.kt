@@ -1,7 +1,6 @@
 package hot.state
 
 import coroutines.log
-import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -12,7 +11,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * Un state flow solo emite cuando el valor cambia realmente, esto se denomina: *
+ * Un state flow solo emite cuando el valor cambia realmente, esto se denomina:
  *
  * Equality-based conflation
  */
@@ -30,11 +29,13 @@ class Switch {
 
 }
 
+
 fun main() = runBlocking {
+
     val switch = Switch()
 
     /**
-     * Corrutina encargada de loggear los cambios de estado del switch
+     * Corrutina encargada de loguear los cambios de estado del switch
      * Será notificada solamente cuando el valor cambie de On a Off y viceversa
      */
     val logger = launch {
