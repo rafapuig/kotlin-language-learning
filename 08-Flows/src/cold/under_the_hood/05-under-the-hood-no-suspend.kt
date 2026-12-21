@@ -32,7 +32,7 @@ fun main() {
      */
     val flowBlock: FlowCollector<String>.() -> Unit = {
         log("Emitiendo A ...")
-        this.emit("A")
+        this.emit("A") // Llamar al metodo emit del FlowCollector
         log("Emitiendo B ...")
         emit("B") // Se puede omitir el uso de this
     }

@@ -31,6 +31,7 @@ private val randomNumbers = flow {
  */
 fun main() = runBlocking {
 
+    log("Iniciando la recoleccion...")
     /**
      * Recolectamos el flow
      * Cada número tarda en generarse 500 milisegundos

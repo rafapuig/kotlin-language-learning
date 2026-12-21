@@ -17,14 +17,14 @@ import kotlin.time.Duration.Companion.milliseconds
  */
 
 /**
- * Ahora hacemos que el metodo collect sea de suspensión
+ * Ahora hacemos que el metodo [collect] sea de suspensión
  */
 interface Flow<out T> {
     suspend fun collect(collector: FlowCollector<T>)
 }
 
 /**
- * Ahora hacemos que el emit collect sea de suspensión
+ * Ahora hacemos que el metodo [emit] sea de suspensión
  */
 interface FlowCollector<in T> {
     suspend fun emit(value: T)
@@ -42,7 +42,7 @@ fun main() {
     val flowBlock: suspend FlowCollector<String>.() -> Unit = {
         delay(200.milliseconds)
         log("Emitiendo A ...")
-        this.emit("A")
+        this.emit("A") // Llamar al metodo emit del FlowCollector
 
         delay(200.milliseconds)
         log("Emitiendo B ...")

@@ -42,6 +42,7 @@ import kotlinx.coroutines.runBlocking
  * función de extension de CoroutineScope podemos confiar en la concurrencia
  * estructurada y que no tenemos corrutinas globales (en el GlobalScope)
  */
+
 @OptIn(ExperimentalCoroutinesApi::class)
 private fun CoroutineScope.produceSquares(): ReceiveChannel<Int> = this.produce {
     for (x in 1..5) {

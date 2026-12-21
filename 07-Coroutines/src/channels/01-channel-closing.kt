@@ -2,6 +2,7 @@ package coroutines.channels
 
 import coroutines.log
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
